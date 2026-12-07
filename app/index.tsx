@@ -6,7 +6,7 @@ import {
   Alert,
   ImageBackground,
 } from 'react-native'
-import { router } from 'expo-router'
+import { Redirect, router } from 'expo-router'
 
 import { Input } from '@/src/components/Input'
 import { Button } from '@/src/components/Button'
@@ -14,11 +14,15 @@ import { useAuth } from '@/src/contexts/AuthContext'
 import { ApiError } from '@/src/services/api'
 
 export default function Login() {
-  const { entrar } = useAuth()
+  const { entrar, usuario } = useAuth()
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [enviando, setEnviando] = useState(false)
+
+  if (usuario) {
+    return <Redirect href={usuario.objetivo ? '/home' : '/objective'} />
+  }
 
   async function handleLogin() {
     if (!email || !password) {
@@ -29,7 +33,6 @@ export default function Login() {
     setEnviando(true)
     try {
       await entrar(email, password)
-      router.replace('/home')
     } catch (error) {
       const mensagem =
         error instanceof ApiError ? error.message : 'Não foi possível entrar'

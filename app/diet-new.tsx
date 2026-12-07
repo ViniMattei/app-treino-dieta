@@ -34,6 +34,7 @@ const SELECOES_VAZIAS: Selecoes = {
 }
 
 export default function DietNew() {
+  const voltar = () => (router.canGoBack() ? router.back() : router.replace('/diet'))
   const { token } = useAuth()
   const data = hojeIso()
   const [tipoAtual, setTipoAtual] = useState<TipoRefeicao>('cafe_da_manha')
@@ -160,7 +161,7 @@ export default function DietNew() {
     setEnviando(true)
     try {
       await salvarPlano({ data, refeicoes }, token)
-      router.replace('/diet')
+      voltar()
     } catch (error) {
       const mensagem =
         error instanceof ApiError ? error.message : 'Não foi possível salvar o plano'
@@ -175,7 +176,7 @@ export default function DietNew() {
       className="flex-1 bg-zinc-950"
       contentContainerStyle={{ padding: 24, paddingTop: 64 }}
     >
-      <TouchableOpacity onPress={() => router.push('/diet')}>
+      <TouchableOpacity onPress={voltar}>
         <Text className="mb-4 text-base font-medium text-violet-400">‹ Voltar</Text>
       </TouchableOpacity>
 

@@ -22,6 +22,7 @@ function formatarDataCurta(dataIso: string) {
 }
 
 export default function Progress() {
+  const voltar = () => (router.canGoBack() ? router.back() : router.replace('/profile'))
   const { usuario, token, atualizarUsuario } = useAuth()
   const data = hojeIso()
   const [historico, setHistorico] = useState<RegistroPeso[]>([])
@@ -87,7 +88,7 @@ export default function Progress() {
       className="flex-1 bg-zinc-950"
       contentContainerStyle={{ padding: 24, paddingTop: 64, paddingBottom: 48 }}
     >
-      <TouchableOpacity onPress={() => router.push('/profile')}>
+      <TouchableOpacity onPress={voltar}>
         <Text className="mb-4 text-base font-medium text-violet-400">‹ Voltar</Text>
       </TouchableOpacity>
 

@@ -11,6 +11,7 @@ import { criarPlano, Exercicio, listarExercicios } from '@/src/services/workoutS
 type Selecao = { series: string; repeticoes: string }
 
 export default function WorkoutNew() {
+  const voltar = () => (router.canGoBack() ? router.back() : router.replace('/workouts'))
   const { token } = useAuth()
   const [nome, setNome] = useState('')
   const [exercicios, setExercicios] = useState<Exercicio[]>([])
@@ -75,7 +76,7 @@ export default function WorkoutNew() {
     setEnviando(true)
     try {
       await criarPlano({ nome, exercicios: itens }, token)
-      router.replace('/workouts')
+      voltar()
     } catch (error) {
       const mensagem =
         error instanceof ApiError ? error.message : 'Não foi possível criar o plano'
@@ -90,7 +91,7 @@ export default function WorkoutNew() {
       className="flex-1 bg-zinc-950"
       contentContainerStyle={{ padding: 24, paddingTop: 64 }}
     >
-      <TouchableOpacity onPress={() => router.push('/workouts')}>
+      <TouchableOpacity onPress={voltar}>
         <Text className="mb-4 text-base font-medium text-violet-400">‹ Voltar</Text>
       </TouchableOpacity>
 
