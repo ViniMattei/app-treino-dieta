@@ -18,14 +18,14 @@ export default function TabsLayout() {
         name="home"
         options={{
           title: 'Home',
-          tabBarIcon: ({ color, size }) => <Ionicons name="home" color={color} size={size} />,
+          tabBarIcon: ({ color, size }) => <Ionicons name="home" color={color as string} size={size} />,
         }}
       />
       <Tabs.Screen
         name="workouts"
         options={{
           title: 'Treinos',
-          tabBarIcon: ({ color, size }) => <Ionicons name="barbell" color={color} size={size} />,
+          tabBarIcon: ({ color, size }) => <Ionicons name="barbell" color={color as string} size={size} />,
         }}
       />
       <Tabs.Screen
@@ -33,7 +33,7 @@ export default function TabsLayout() {
         options={{
           title: 'Dieta',
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="restaurant" color={color} size={size} />
+            <Ionicons name="restaurant" color={color as string} size={size} />
           ),
         }}
       />
@@ -41,7 +41,7 @@ export default function TabsLayout() {
         name="profile"
         options={{
           title: 'Perfil',
-          tabBarIcon: ({ color, size }) => <Ionicons name="person" color={color} size={size} />,
+          tabBarIcon: ({ color, size }) => <Ionicons name="person" color={color as string} size={size} />,
         }}
       />
     </Tabs>
