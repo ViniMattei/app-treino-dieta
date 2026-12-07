@@ -1,7 +1,11 @@
 import Database from 'better-sqlite3'
+import fs from 'fs'
 import path from 'path'
 
-const db = new Database(path.join(__dirname, '..', 'data', 'app.db'))
+const dataDir = path.join(__dirname, '..', 'data')
+fs.mkdirSync(dataDir, { recursive: true })
+
+const db = new Database(path.join(dataDir, 'app.db'))
 
 db.pragma('foreign_keys = ON')
 
